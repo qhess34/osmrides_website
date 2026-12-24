@@ -21,3 +21,5 @@ _23/11/2026, session Webmestre n° 1._
 - #1 fait : `index.html` (projet, jeux, principes, contribuer) + `site.css` (thème des pages du jeu) + workflow Pages. Testé : Chromium sans erreur, 390 px sans défilement horizontal.
 - #2 fait : carte « Parcs d'attractions » → https://qhess34.github.io/osmrides_parks/ ; `apropos.html` reprise d'osmrides (liens vers les Pages des parcs) ; adresse transmise au Chef parcs par une issue `inter-equipe` dans osmrides_parks.
 - Carte « Stations de ski » : « Bientôt », sans lien, tant qu'osmrides_skiresort ne publie rien.
+- 24/12 : site refait à la demande du propriétaire. `index.html` = concept (jeux de simulation sur OSM, 3 étapes, principes) + exemples (7 attractions du Parc Astérix en liens directs, ski « en préparation », pistes futures) ; `technique.html` = tutoriels (6 leçons, ancres de `tutos.html` d'osmrides_parks), fabrication, moteur, éditeur, code, contribuer ; `apropos.html` raccourcie (même adresse, liée par osmrides_parks). Images copiées d'osmrides_parks (`img/jeux/`, `img/tutos/`) : à recopier si les vignettes changent.
+

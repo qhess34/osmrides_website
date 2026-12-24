@@ -40,3 +40,16 @@ code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:#101a30;border:1
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:#7c8aa8;font-size:13px;text-align:center}
 footer a{color:#9aa7c4}
 @media(max-width:520px){body{font-size:15.5px}}
+/* Principe en étapes */
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 62px;margin:0}
+.steps li::before{content:counter(st);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;border:3px solid #b4b9c2;background:radial-gradient(circle at 35% 30%,#69707c,#2b2f36);color:#fff;font:700 15px/28px system-ui,sans-serif;text-align:center}
+.steps h3{margin:0 0 4px;color:var(--gold);font-size:16px}.steps p{margin:0;font-size:14.5px}
+/* Exemples : petites cartes */
+.grid.mini{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.grid.mini .card h3{font-size:16px;margin:0 0 2px}.grid.mini .card p{font-size:13.5px}.grid.mini .card .in{padding:10px 14px 12px}
+/* Illustrations */
+figure{margin:14px 0 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:13.5px;color:var(--mut)}
+.note{border-left:3px solid var(--gold);background:#141d33;padding:10px 14px;margin:12px 0;border-radius:0 8px 8px 0}.note p{margin:0}

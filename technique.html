@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1626">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Tutoriels et technique — OSMrides</title>
+<meta name="description" content="OSMrides : leçons pour exploiter une attraction, fabrication d'un jeu à partir d'OpenStreetMap, moteur, éditeur local et contribution.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="wrap">
+<header class="top">
+  <h1>Tutoriels et technique</h1>
+  <p>Apprendre à exploiter une attraction, puis voir comment un jeu naît d'OpenStreetMap et comment y contribuer.</p>
+  <nav class="nav" aria-label="Sections">
+    <a class="btn main" href="#tutoriels">Tutoriels</a>
+    <a class="btn" href="#fabrication">Fabrication</a>
+    <a class="btn" href="#moteur">Moteur</a>
+    <a class="btn" href="#editeur">Éditeur</a>
+    <a class="btn" href="#contribuer">Contribuer</a>
+    <a class="btn" href="index.html">Accueil</a>
+  </nav>
+</header>
+<main id="main">
+
+<section id="tutoriels" aria-labelledby="t-tuto">
+  <h2 id="t-tuto">Tutoriels</h2>
+  <p>Six leçons courtes, chacune avec un bouton pour essayer dans le bac à sable, sans contrainte de budget ni de pannes.</p>
+  <!-- Ancres des articles de tutos.html d'osmrides_parks. -->
+  <ol class="steps">
+    <li><h3><a href="https://qhess34.github.io/osmrides_parks/tutos.html#premiers-pas">Premiers pas</a></h3><p>Le pupitre, les portillons, la vérification des lapbars et un premier départ.</p></li>
+    <li><h3><a href="https://qhess34.github.io/osmrides_parks/tutos.html#freinage">Zones de freinage</a></h3><p>Freins de bloc et frein final en automatique ou en manuel, retenue au lift.</p></li>
+    <li><h3><a href="https://qhess34.github.io/osmrides_parks/tutos.html#garage">Garer et sortir un train</a></h3><p>Aiguillage, rail mobile, chariot, marche arrière : le garage propre à chaque attraction.</p></li>
+    <li><h3><a href="https://qhess34.github.io/osmrides_parks/tutos.html#file">File d'attente</a></h3><p>Barrières à ouvrir sur la carte, raccourcis, évacuation de la file.</p></li>
+    <li><h3><a href="https://qhess34.github.io/osmrides_parks/tutos.html#mobile">Sur mobile</a></h3><p>Onglets, gestes et plein écran sur téléphone.</p></li>
+    <li><h3><a href="https://qhess34.github.io/osmrides_parks/tutos.html#sauvegarde">Bac à sable et sauvegarde</a></h3><p>Carrière ou bac à sable, sauvegarde automatique de chaque attraction.</p></li>
+  </ol>
+  <figure><img src="img/tutos/01-pupitre.jpg" width="1100" height="690" alt="Pupitre de commande d'une attraction dans le jeu, à côté de la vue aérienne de la gare" loading="lazy"><figcaption>Le pupitre : chaque bouton commande une zone (gare, lift, freins, garage), jamais un train.</figcaption></figure>
+</section>
+
+<section id="fabrication" aria-labelledby="t-fab">
+  <h2 id="t-fab">Comment un jeu naît de la carte</h2>
+  <ol class="steps">
+    <li><h3>Désigner l'installation</h3><p>On choisit dans OpenStreetMap l'objet qui regroupe l'attraction (une relation de type « site ») ; ses données et celles de la zone autour sont téléchargées.</p></li>
+    <li><h3>Lire la carte</h3><p>On y reconnaît la voie (<code>roller_coaster=track</code>), la gare et son quai, les chemins de la file, la sortie, les bâtiments, les revêtements et les matériaux.</p></li>
+    <li><h3>Compléter ce qui manque</h3><p>La carte ne donne pas les hauteurs du circuit, la longueur des véhicules ou la couleur des trains : on les estime, et le jeu les marque comme estimés.</p></li>
+    <li><h3>Régler l'exploitation</h3><p>Barrières de file, salle de contrôle, zone d'attente du quai, trains, garage : tout se règle à la souris, dans l'éditeur.</p></li>
+    <li><h3>Vérifier</h3><p>Des tests automatiques jouent l'attraction dans un navigateur : départs, garage, visiteurs qui ne sortent jamais des chemins, lecture sur téléphone.</p></li>
+  </ol>
+</section>
+
+<section id="moteur" aria-labelledby="t-mot">
+  <h2 id="t-mot">Le moteur</h2>
+  <p>Un seul moteur sert à tous les jeux. Il ne contient aucune coordonnée ni aucun texte propre à une attraction : tout ce qui est particulier vient des données.</p>
+  <div class="facts">
+    <div class="fact"><h3>Voie et zones</h3><p>La voie est une ligne mesurée depuis la gare. Elle est découpée en zones (gare, lift, freins de bloc, frein final, garage) ; un seul train par zone, comme dans un vrai cantonnement.</p></div>
+    <div class="fact"><h3>Visiteurs</h3><p>Ils ne marchent que sur les chemins de la carte, ne passent que les barrières ouvertes, ne se chevauchent jamais et regardent dans le sens de leur marche.</p></div>
+    <div class="fact"><h3>Exploitation</h3><p>Usure, pannes, météo, salaires et budget en mode carrière ; aucune contrainte en bac à sable.</p></div>
+    <div class="fact"><h3>Sans installation</h3><p>Aucune dépendance ni serveur : les pages s'ouvrent telles quelles, s'installent comme une application et fonctionnent hors ligne.</p></div>
+    <div class="fact"><h3>Versions figées</h3><p>Chaque jeu utilise une version précise du moteur : une évolution du moteur ne casse pas un jeu déjà publié.</p></div>
+    <div class="fact"><h3>Au-delà des parcs</h3><p>Voie, zones, visiteurs sur des chemins : ces briques valent aussi pour des remontées mécaniques ou des transports en commun.</p></div>
+  </div>
+</section>
+
+<section id="editeur" aria-labelledby="t-edi">
+  <h2 id="t-edi">L'éditeur</h2>
+  <p>L'éditeur s'ouvre sur son propre ordinateur. Il affiche le vrai rendu du jeu et permet de tout régler directement sur la carte, sans valeur à saisir : ajouter une attraction depuis OpenStreetMap, poser les barrières de la file, placer la salle de contrôle, dessiner la zone d'attente du quai, régler les hauteurs du circuit, choisir les couleurs et les matériaux.</p>
+  <figure><img src="img/tutos/10-file.jpg" width="1100" height="690" alt="File d'attente d'une attraction vue de dessus, avec ses barrières et ses visiteurs" loading="lazy"><figcaption>File d'attente : chemins tirés d'OpenStreetMap, barrières posées dans l'éditeur.</figcaption></figure>
+  <h3>Renvoyer vers OpenStreetMap</h3>
+  <p>Un réglage qui existe aussi dans OpenStreetMap (revêtement d'une allée, couleur d'un toit, matériau d'un garde-corps) est lu dans la carte. Si on le change dans l'éditeur, l'écart peut être renvoyé à OpenStreetMap, à la demande, après relecture des modifications cochées une à une. Jamais automatiquement.</p>
+  <p>Mode d'emploi : <a href="https://github.com/qhess34/osmrides/blob/main/editor/README.md">éditeur OSMrides</a>.</p>
+</section>
+
+<section id="code" aria-labelledby="t-code">
+  <h2 id="t-code">Organisation du code</h2>
+  <p>Le code est ouvert et réparti en quatre dépôts :</p>
+  <ul>
+    <li><a href="https://github.com/qhess34/osmrides">osmrides</a> : le moteur et l'éditeur, communs à tous les jeux ;</li>
+    <li><a href="https://github.com/qhess34/osmrides_parks">osmrides_parks</a> : les parcs d'attractions, leurs données et leurs tutoriels ;</li>
+    <li><a href="https://github.com/qhess34/osmrides_skiresort">osmrides_skiresort</a> : les domaines skiables, en préparation ;</li>
+    <li><a href="https://github.com/qhess34/osmrides_website">osmrides_website</a> : ce site.</li>
+  </ul>
+</section>
+
+<section id="contribuer" aria-labelledby="t-contrib">
+  <h2 id="t-contrib">Contribuer</h2>
+  <h3>Améliorer la carte</h3>
+  <p>La meilleure façon d'améliorer un jeu est d'améliorer <a href="https://www.openstreetmap.org/">OpenStreetMap</a> : tracé d'une voie, gare, chemin de file, revêtement d'une allée, matériau d'une barrière. Ces corrections servent à tous les utilisateurs de la carte, et le jeu les reprend.</p>
+  <h3>Signaler une erreur</h3>
+  <p>Une remarque sur un jeu ou sur ce site : ouvrir une issue dans le dépôt concerné.</p>
+</section>
+
+</main>
+<footer>
+  <p><a href="index.html">Accueil</a> · <a href="apropos.html">À propos</a> · <a href="https://qhess34.github.io/osmrides_parks/">Parcs d'attractions</a></p>
+  <p>Jeu de fan non officiel, sans lien avec les parcs et stations représentés.<br>Données © contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licence ODbL.</p>
+</footer>
+</div>
+</body>
+</html>
