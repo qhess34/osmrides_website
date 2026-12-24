@@ -23,3 +23,4 @@ _23/11/2026, session Webmestre n° 1._
 - Carte « Stations de ski » : « Bientôt », sans lien, tant qu'osmrides_skiresort ne publie rien.
 - 24/12 : site refait à la demande du propriétaire. `index.html` = concept (jeux de simulation sur OSM, 3 étapes, principes) + exemples (7 attractions du Parc Astérix en liens directs, ski « en préparation », pistes futures) ; `technique.html` = tutoriels (6 leçons, ancres de `tutos.html` d'osmrides_parks), fabrication, moteur, éditeur, code, contribuer ; `apropos.html` raccourcie (même adresse, liée par osmrides_parks). Images copiées d'osmrides_parks (`img/jeux/`, `img/tutos/`) : à recopier si les vignettes changent.
 
+- 24/12 : section « Attributs OpenStreetMap utilisés » dans `technique.html#attributs`, relevée dans osmrides main (editor/import/*.js, engine/*/import.js, editor/ed/osm-envoi.js) ; à revoir quand l'importeur change. Ski : attributs d'étude (docs/vars-notes.md), pas lus par le moteur.

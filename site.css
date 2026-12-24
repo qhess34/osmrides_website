@@ -53,3 +53,10 @@ figure{margin:14px 0 18px;background:var(--card);border:1px solid var(--line);bo
 figure img{display:block;width:100%;height:auto}
 figcaption{padding:8px 12px;font-size:13.5px;color:var(--mut)}
 .note{border-left:3px solid var(--gold);background:#141d33;padding:10px 14px;margin:12px 0;border-radius:0 8px 8px 0}.note p{margin:0}
+/* Tableaux d'attributs */
+.tw{overflow-x:auto;margin:8px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;color:var(--dim)}
+th{color:var(--txt);background:var(--card);font-weight:600}
+td code{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:5px 6px;font-size:13.5px}}

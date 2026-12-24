@@ -19,6 +19,7 @@
   <nav class="nav" aria-label="Sections">
     <a class="btn main" href="#tutoriels">Tutoriels</a>
     <a class="btn" href="#fabrication">Fabrication</a>
+    <a class="btn" href="#attributs">Attributs OSM</a>
     <a class="btn" href="#moteur">Moteur</a>
     <a class="btn" href="#editeur">Éditeur</a>
     <a class="btn" href="#contribuer">Contribuer</a>
@@ -51,6 +52,84 @@
     <li><h3>Régler l'exploitation</h3><p>Barrières de file, salle de contrôle, zone d'attente du quai, trains, garage : tout se règle à la souris, dans l'éditeur.</p></li>
     <li><h3>Vérifier</h3><p>Des tests automatiques jouent l'attraction dans un navigateur : départs, garage, visiteurs qui ne sortent jamais des chemins, lecture sur téléphone.</p></li>
   </ol>
+</section>
+
+<section id="attributs" aria-labelledby="t-attr">
+  <h2 id="t-attr">Les attributs OpenStreetMap utilisés</h2>
+  <p>Voici ce que le jeu lit dans la carte. Mieux une installation est cartographiée avec ces attributs, plus son jeu est fidèle. Ces attributs appartiennent au schéma habituel d'OpenStreetMap : rien n'est inventé pour le jeu.</p>
+  <!-- Relevé le 24/12/2026 dans osmrides (main) : editor/import/*.js, engine/*/import.js, editor/ed/osm-envoi.js, docs/ref/import-osm.md, voie.md, decor.md. À revoir quand l'importeur change. -->
+
+  <h3>Regrouper l'installation</h3>
+  <div class="tw"><table>
+    <tr><th>Attribut</th><th>Rôle dans le jeu</th></tr>
+    <tr><td><code>type=site</code> + <code>name</code></td><td>Relation qui réunit tous les éléments de l'attraction (voie, gare, file, sortie, bâtiments). C'est elle qu'on désigne pour créer un jeu ; un élément absent de la relation n'est pas pris pour la voie ni pour la file.</td></tr>
+  </table></div>
+
+  <h3>Voie des montagnes russes</h3>
+  <div class="tw"><table>
+    <tr><th>Attribut</th><th>Rôle dans le jeu</th></tr>
+    <tr><td><code>roller_coaster=track</code></td><td>Tronçons de la voie ; le circuit est la plus longue boucle qui revient à la gare.</td></tr>
+    <tr><td><code>roller_coaster:track=station</code></td><td>Gare ; le premier nœud de la gare est le point de départ du circuit.</td></tr>
+    <tr><td><code>roller_coaster:station=load</code> | <code>unload</code></td><td>Partie embarquement ou débarquement de la gare.</td></tr>
+    <tr><td><code>roller_coaster:track=lift_hill</code></td><td>Lift (montée tractée).</td></tr>
+    <tr><td><code>roller_coaster:track=brake_run</code> | <code>block_brake</code> | <code>waiting</code> | <code>transfer</code> | <code>storage</code></td><td>Zones de freinage et d'attente du cantonnement.</td></tr>
+    <tr><td><code>roller_coaster:track=moving</code></td><td>Rail mobile (aiguillage coulissant, pont transbordeur).</td></tr>
+    <tr><td><code>roller_coaster:track=maintenance</code> | <code>storage</code> | <code>yard</code> | <code>siding</code>, ou <code>service=*</code></td><td>Voies de garage, hors circuit.</td></tr>
+    <tr><td><code>railway=rail</code> | <code>narrow_gauge</code> | <code>miniature</code> | <code>light_rail</code> | <code>funicular</code></td><td>Acceptés aussi comme voie de garage.</td></tr>
+    <tr><td><code>roller_coaster:element=*</code></td><td>Figures du circuit (looping, vrille…), repérées sur la voie.</td></tr>
+    <tr><td><code>ele</code> sur les nœuds de la voie (à défaut <code>height</code>)</td><td>Hauteurs réelles du circuit. Sans elles, le profil est estimé. Seules des valeurs relevées ont leur place dans la carte.</td></tr>
+    <tr><td><code>layer</code>, <code>level</code>, <code>tunnel</code>, <code>covered=yes</code>, <code>bridge</code>, <code>bridge:support</code></td><td>Passages dessus, dessous, en tunnel ou couverts ; supports.</td></tr>
+    <tr><td><code>colour</code></td><td>Couleur de la voie.</td></tr>
+  </table></div>
+
+  <h3>Parcours aquatiques</h3>
+  <div class="tw"><table>
+    <tr><th>Attribut</th><th>Rôle dans le jeu</th></tr>
+    <tr><td><code>water_ride=track</code></td><td>Tronçons du canal.</td></tr>
+    <tr><td><code>water_ride:track=station</code> | <code>lift_hill</code> | <code>slide</code> | <code>brake_run</code> | <code>wheeled</code></td><td>Gare, montée, descente, ligne de freinage, passage sur roues ; le reste est du canal.</td></tr>
+    <tr><td><code>layer</code>, <code>incline=up</code> | <code>down</code></td><td>Servent à estimer les hauteurs, qu'OpenStreetMap ne donne pas pour l'eau.</td></tr>
+    <tr><td><code>attraction=log_flume</code> et autres <code>attraction=*</code></td><td>Nature de l'attraction, objets dessinés.</td></tr>
+  </table></div>
+
+  <h3>Gare, quai, file d'attente et chemins</h3>
+  <div class="tw"><table>
+    <tr><th>Attribut</th><th>Rôle dans le jeu</th></tr>
+    <tr><td><code>railway=platform</code>, <code>man_made=platform</code></td><td>Quai d'embarquement.</td></tr>
+    <tr><td><code>highway=footway</code> | <code>path</code> | <code>pedestrian</code> | <code>corridor</code> | <code>steps</code>, <code>area:highway</code></td><td>Seuls endroits où marchent les visiteurs.</td></tr>
+    <tr><td><code>entrance=main</code></td><td>Entrée de la file : le chemin qui la touche devient la file.</td></tr>
+    <tr><td><code>entrance=exit</code></td><td>Sortie : le chemin qui la touche devient la sortie.</td></tr>
+    <tr><td><code>oneway=yes</code></td><td>Sens de marche de la file.</td></tr>
+    <tr><td><code>width</code></td><td>Largeur des allées.</td></tr>
+    <tr><td><code>surface</code>, <code>colour</code></td><td>Sol des allées et du quai (béton, asphalte, pavés, bois…).</td></tr>
+    <tr><td><code>incline</code>, <code>access</code>, <code>covered=yes</code>, <code>indoor</code></td><td>Pentes, chemins fermés au public, parties couvertes.</td></tr>
+    <tr><td><code>barrier=fence</code> | <code>railing</code> | <code>handrail</code> | <code>wall</code> + <code>material</code></td><td>Garde-corps, clôtures et murets dessinés. Les barrières de file qu'on ouvre en jeu sont posées dans l'éditeur, pas lues dans la carte.</td></tr>
+  </table></div>
+
+  <h3>Bâtiments, toits et décor</h3>
+  <div class="tw"><table>
+    <tr><th>Attribut</th><th>Rôle dans le jeu</th></tr>
+    <tr><td><code>building=*</code> + <code>name</code></td><td>Bâtiments ; celui dont le nom contient « salle de contrôle » ou « control room » devient la salle du pupitre.</td></tr>
+    <tr><td><code>height</code>, <code>min_height</code>, <code>building:levels</code></td><td>Hauteur des bâtiments et des toits portés.</td></tr>
+    <tr><td><code>roof:shape</code>, <code>roof:height</code>, <code>roof:angle</code>, <code>roof:direction</code>, <code>roof:orientation</code>, <code>roof:levels</code></td><td>Forme des toits.</td></tr>
+    <tr><td><code>roof:colour</code>, <code>roof:material</code>, <code>building:colour</code>, <code>building:material</code>, <code>floor:material</code></td><td>Couleurs et matériaux.</td></tr>
+    <tr><td><code>man_made=tunnel</code> | <code>excavation</code> | <code>structure</code> | <code>pier</code>, <code>tunnel:material</code></td><td>Tunnels, tranchées, structures, pontons.</td></tr>
+    <tr><td><code>amenity=shelter</code></td><td>Abris, par exemple au-dessus de la file.</td></tr>
+    <tr><td><code>natural</code>, <code>landuse</code>, <code>leisure</code>, <code>water</code>, <code>waterway</code>, <code>tourism</code>, <code>playground</code>, <code>place=square</code> | <code>islet</code>, <code>wall</code></td><td>Décor autour de l'attraction : rochers, arbres, eau, pelouses, places.</td></tr>
+  </table></div>
+
+  <h3>Renvoyés vers OpenStreetMap depuis l'éditeur</h3>
+  <p>Ces réglages sont lus dans la carte ; s'ils sont changés dans l'éditeur, l'écart peut y être renvoyé, à la demande seulement :</p>
+  <ul>
+    <li><code>surface</code> et <code>colour</code> des allées de file et du quai ;</li>
+    <li><code>roof:colour</code> du toit de la gare ;</li>
+    <li><code>material</code>, <code>tunnel:material</code> et <code>roof:colour</code> des tunnels ;</li>
+    <li><code>ele</code> des nœuds de la voie, uniquement pour une altitude relevée sur le terrain, jamais pour une hauteur estimée.</li>
+  </ul>
+
+  <h3>Domaines skiables (en préparation)</h3>
+  <p>Retenus pour le futur jeu, pas encore lus par le moteur : <code>aerialway=chair_lift</code> | <code>mixed_lift</code> | <code>platter</code> | <code>magic_carpet</code> (remontées), <code>aerialway=station</code> et <code>aerialway:access=entry</code> | <code>exit</code> | <code>both</code> (gares), <code>aerialway=pylon</code>, <code>aerialway:occupancy</code> (places), <code>aerialway:capacity</code> (débit), <code>aerialway:duration</code>, <code>aerialway:detachable</code>, <code>oneway</code>, <code>piste:type</code> et <code>piste:difficulty</code>, <code>landuse=winter_sports</code>.</p>
+
+  <div class="note"><p>Ce que la carte ne dit pas est estimé, et toujours signalé comme tel : les hauteurs sans <code>ele</code>, la longueur et la couleur des trains, la position d'un pont transbordeur.</p></div>
 </section>
 
 <section id="moteur" aria-labelledby="t-mot">
